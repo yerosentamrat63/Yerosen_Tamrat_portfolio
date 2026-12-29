@@ -11,7 +11,7 @@ for(const [width,height] of [[1200,780],[390,844],[360,640],[1152,580]]){
  await p.goto(url,{waitUntil:'domcontentloaded',timeout:30000})
  const wait=fn=>p.waitForFunction(fn,null,{timeout:7000})
  await wait(()=>document.querySelector('.lamp').style.transform.includes('translateX'))
- const details='header,.status,.lamp-hint,.final-role,.hero .bar,.links,.intro p'
+ const details='header,.status,.lamp-hint,.final-role,.hero .bar,.links'
  if(await p.locator(details).evaluateAll(els=>els.some(el=>getComputedStyle(el).visibility==='visible')))throw Error('Early details')
  await p.screenshot({path:'start'+width+'.jpg'})
  await wait(()=>document.querySelector('.roleplate').style.opacity==='1')
@@ -21,6 +21,7 @@ for(const [width,height] of [[1200,780],[390,844],[360,640],[1152,580]]){
  await p.screenshot({path:'name'+width+'.jpg'})
  if(await p.locator('.final-role').innerText()!=='Full Stack Developer')throw Error('Wrong title')
  if(await p.locator(details).evaluateAll(els=>els.some(el=>getComputedStyle(el).visibility!=='visible')))throw Error('Hidden details')
+ if(await p.locator('.hero').innerText().then(text=>text.includes('CS student')))throw Error('Unexpected hero bio')
  const rect=await p.locator('.lamp svg').boundingBox()
  if(rect.x<0||rect.x+rect.width>width)throw Error('Lamp offscreen')
  console.log(width,'intro passed')
