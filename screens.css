@@ -1,0 +1,24 @@
+.preview .frames{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4%;transition:transform .5s}
+.frames img{height:88%;max-width:32%;object-fit:contain;box-shadow:0 12px 26px #080b1b59;border-radius:6% / 3%;background:#101010}
+.phones img:first-child{rotate:-5deg}
+.phones img:last-child{rotate:5deg}
+.phones img:nth-child(2):not(:last-child){z-index:1}
+.desktop .frames img{height:auto;width:92%;max-width:none;object-fit:cover;object-position:top;max-height:90%;border-radius:8px}
+.preview strong{z-index:2}
+.viewer{width:min(94vw,1140px);padding:0;border:none;background:#141414;color:white;border-radius:18px;box-shadow:0 24px 100px #0008}
+.viewer::backdrop{background:#07070ce0;backdrop-filter:blur(8px)}
+.viewer div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px}
+.viewer h3{font-size:clamp(18px,3vw,24px);margin:0}
+.viewer button{flex:none;color:white}
+.viewer output{margin:auto;font:500 14px 'Space Grotesk Variable',sans-serif;text-align:center}
+.viewer a{display:grid;place-items:center;background:#090909;cursor:zoom-in}
+.viewer img{max-width:100%;max-height:calc(90dvh - 130px);object-fit:contain}
+html:has(.viewer[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .active .frames img{animation:screenEnter .65s cubic-bezier(.2,.75,.2,1) both}
+ .active .frames img:nth-child(2){animation-delay:.09s}
+ .active .frames img:nth-child(3){animation-delay:.18s}
+ .preview:hover .frames{transform:perspective(900px) rotateX(var(--y,0deg)) rotateY(var(--x,0deg)) scale(1.04)}
+ @keyframes screenEnter{from{opacity:.45;translate:0 12%;scale:.91}}
+ .viewer[open]{animation:screenEnter .28s ease-out}
+}
