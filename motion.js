@@ -114,10 +114,6 @@ export function setupMotion(){
     line.prepend(glyph)
    }
   })
- if(!reduced.matches&&scrollY<40){
-  animate('.nameplate .line i,.nameplate .line b',{y:['115%','0%'],rotate:[12,0],opacity:[0,1]},{delay:stagger(.035),duration:.65,ease})
-  animate('.intro p,.links,.status',{y:[22,0],opacity:[0,1]},{delay:stagger(.065,{startDelay:.25}),duration:.6,ease})
- }
  inView('.block h2,.split>div:last-child,footer>p',el=>{
   if(reduced.matches)return
   const items=el.matches('.split>div:last-child')?[...el.children]:[el]
