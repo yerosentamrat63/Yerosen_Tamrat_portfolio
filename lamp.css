@@ -73,3 +73,26 @@
  .preview strong{padding:7px 10px;gap:4px}
 }
 @media(max-height:670px){.lamp-hint,.lamp-hint:hover{top:4%}}
+
+.hero h1{position:relative;display:block}
+.nameplate,.roleplate{display:flex;justify-content:center;align-items:center;gap:.25em}
+.roleplate{position:absolute;inset:0;opacity:0;font-size:.76em;letter-spacing:-.065em;white-space:nowrap}
+.roleplate .line:first-child{font-weight:300;letter-spacing:-.055em}
+.hero .roleplate .line i{color:color-mix(in srgb,var(--lit-color) var(--lit,0%),var(--muted))}
+.lamp,.lamp-hint{opacity:var(--lamp-exit,1)}
+.lamp .beam{opacity:calc(.83 * var(--power,1));transition:none}
+.lamp ellipse{opacity:var(--power,1)}
+.lamp-hint svg{opacity:var(--arrow,1)}
+.lamp-hint.right svg{left:106%;right:auto;transform:scaleX(-1)}
+@media(max-width:760px){
+ .nameplate{display:block}
+ .roleplate{flex-direction:column;gap:.05em;font-size:.83em}
+ .lamp-hint.right,.lamp-hint.right:hover{left:1%;right:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .roleplate{display:none}
+}
+
+.static-role{font:inherit}
+@media(prefers-reduced-motion:no-preference){.static-role{display:none}}
+.unlit .static-role{display:inline}

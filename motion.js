@@ -36,6 +36,7 @@ function render(){
  const show=t>.035&&t<1.44
  hero.style.visibility=t<.7?'visible':'hidden'
  hero.inert=t>=.4
+ hero.style.setProperty('--lamp-exit',1-enter)
  if(t<=.72){
   $('.intro').style.transform='scale('+(1-enter*.28)+')'
   $('.intro').style.opacity=1-enter
@@ -72,6 +73,7 @@ export function setupMotion(){
  cards=all('article')
  const marker=$('#work')
  function mode(){
+  hero.style.removeProperty('--lamp-exit')
   gallery.style.display=''
   marker.id=cinematic.matches?'work':''
   gallery.id=cinematic.matches?'':'work'
@@ -113,7 +115,7 @@ export function setupMotion(){
    }
   })
  if(!reduced.matches&&scrollY<40){
-  animate('.line i,.line b',{y:['115%','0%'],rotate:[12,0],opacity:[0,1]},{delay:stagger(.035),duration:.65,ease})
+  animate('.nameplate .line i,.nameplate .line b',{y:['115%','0%'],rotate:[12,0],opacity:[0,1]},{delay:stagger(.035),duration:.65,ease})
   animate('.intro p,.links,.status',{y:[22,0],opacity:[0,1]},{delay:stagger(.065,{startDelay:.25}),duration:.6,ease})
  }
  inView('.block h2,.split>div:last-child,footer>p',el=>{
